@@ -1,89 +1,96 @@
-# Founderloop — how I approached the assignment
+# FounderLoop — assignment methodology
 
 ## Approach
 
-I read the brief as a request for a simple path from “here’s my background” to “here’s someone I might want to contact.” The prototype lets you enter a profile, browse a small set of Indian startups, see why one might fit, edit an introduction, and keep a note about what to do next.
+I built a small end-to-end workflow: enter a candidate profile, explore a relevant founder, review the source behind the match, draft and edit an introduction, and keep a manual record of what happens next. The sample profile is fictional and optional. The sample database stays small rather than adding companies without reliable information.
 
-I chose a small working sample instead of trying to build a big directory. You can try the full flow without an account or API key. The profile on first load is made-up demo data; replace it before using a draft.
+I created a Mapped account and reviewed the landing page and account settings shown in my screenshots. I did not complete its People, Pipeline, Messages, or Meetings walkthrough, so I have not treated those screens as inspected. FounderLoop uses the broad idea of matching and reviewable outreach, but uses its own startup sample and interface.
 
-I created a Mapped account and looked at the landing page and account settings shown in my screenshots. The landing page describes outreach for investment banking. In account settings, I saw profile and school-name fields, a matching toggle, and links to start a walkthrough or introduction. The sidebar lists Dashboard, People, Pipeline, Messages, Meetings, and Profile. I have not worked through those sections, so I can’t describe or claim to have tested Mapped’s full flow. I used the broad idea of matching a person to a founder and reviewing a draft, not Mapped’s finance-specific data or screen design: <https://mpped.com/>.
+The application does not send email to founders. Its email actions are only for a test address the user enters and confirms as their own. Email composition, actual sending, and receipt are separate steps; the app never reports delivery automatically.
 
 ## Data sourcing
 
-The sample has five companies: Sarvam AI, Skyroot Aerospace, Pixxel, DeHaat, and Niramai. I picked them to show a mix of AI, space, agriculture, and health technology. I used company pages for the names and descriptions and linked those sources in the app:
+The sample contains five India-based companies and eight named founders: Sarvam AI (Vivek Raghavan and Pratyush Kumar), Skyroot Aerospace (Pawan Kumar Chandana and Naga Bharath Daka), Pixxel (Awais Ahmed and Kshitij Khandelwal), DeHaat (Shashank Kumar), and Niramai (Geetha Manjunath). I chose them to cover applied AI, aerospace, Earth observation and climate, agriculture, and health technology—areas where an engineering candidate might have a specific reason to reach out.
 
-- Sarvam AI — <https://www.sarvam.ai/about-us>
-- Skyroot Aerospace — <https://www.skyroot.in/about-skyroot>
-- Pixxel — <https://www.pixxel.space/team>
-- DeHaat — its careers page lists Shashank Kumar as CEO and co-founder: <https://agrevolution.in/careers>. The company description is based on its company page: <https://agrevolution.in/company>.
-- Niramai — <https://niramai.com/niramai-about-us-2/>
+I checked the linked public company pages on 7 December 2026 and kept company facts separate from founder biography fields. The app includes source links and that check date. For example, Sarvam's page describes the founders' work in public digital infrastructure and open-source Indian-language AI; Skyroot's page gives the co-founders' current roles and describes their background as space scientists turned entrepreneurs; Pixxel's team page confirms the founders' names and titles; DeHaat's careers page lists Shashank Kumar as CEO and co-founder; Niramai's founder biography lists Geetha Manjunath's PhD from IISc and earlier work at Xerox and Hewlett Packard Labs.
 
-I selected these by hand; I did not scrape the sites. This is a small demo list, not a claim that these companies are hiring. For a larger list, I’d start with permitted sources such as the Startup India directory, then check each company against its own current website and keep the source and date with the record: <https://www.startupindia.gov.in/content/sih/en/search.html?roles=Startup&page=0>.
+Where a company page did not support a founder's education or previous jobs, the profile says **“Not available from the linked verified source.”** I have not inferred personal skills or interests from the company's sector. I did not scrape the sites. For a larger database, I would review the Startup India directory and other permitted sources, verify records on first-party company pages, and store provenance and a last-checked date for each fact.
 
-The demo has no founder email addresses. It cannot email founders.
+Sources:
+
+- Sarvam AI: <https://www.sarvam.ai/about-us>
+- Skyroot Aerospace: <https://www.skyroot.in/about-skyroot>
+- Pixxel: <https://www.pixxel.space/team>
+- DeHaat company information: <https://agrevolution.in/company>
+- DeHaat founder role: <https://agrevolution.in/careers>
+- Niramai founder biography: <https://niramai.com/team/geetha-manjunath/>
+- Potential directory for future discovery: <https://www.startupindia.gov.in/content/sih/en/search.html?roles=Startup&page=0>
+
+The database contains no founder email addresses.
 
 ## Email-finding method
 
-For a real product, I’d first check whether a founder’s work email is published on the company’s own contact, team, or press page. If I only found a general company address, I’d ask the company to forward the note rather than guess a personal address. If the company’s terms allow it, I’d use an email-finder service for the company domain, record where and when the result came from, and verify it before anyone used it.
+For a real service, I would first check a founder's company-published contact or team page. If only a general company address is available, I would ask the company to route the message rather than guess a person's address. If a third-party finder is allowed by its terms, I would use it to identify a work address from the company domain, keep the source and collection date, and verify before use. I would discard invalid and disposable results, treat catch-all and unknown results as unverified, and honor opt-outs. A valid mailbox is not consent to receive repeated outreach.
 
-I would treat invalid and disposable addresses as unusable. I’d leave catch-all and unknown results unverified, keep an opt-out list, and avoid sending repeat messages to people who opt out. A verifier can tell you something about an address; it cannot tell you that someone wants to hear from you.
+**Cost estimate, not a quote:** Hunter's Data Platform pricing page currently lists 1,000 search credits for US$50 and 1,000 verification credits for US$11. If one search credit and one verification credit are used per founder, that is approximately **US$61 per 1,000 founder records**, before taxes, currency conversion, failed searches, retries, or manual work. Prices and credit rules can change; I have not bought credits or run this service on the sample. Check the vendor page before budgeting: <https://help.hunter.io/en/articles/9920427-data-platform-plans-for-api-users>.
 
-For a rough cost, Hunter’s pricing page lists 1,000 search credits for US$50 and 1,000 verification credits for US$11. If one search and one verification are needed for each founder, that’s about **US$61 for 1,000 founders**, before tax, currency conversion, retries, or manual research. Prices can change, so I’d check the page before budgeting: <https://help.hunter.io/en/articles/9920427-data-platform-plans-for-api-users>.
-
-I haven’t found or verified a founder email for this sample. That is still work to do if the submission needs to demonstrate a real email-finding result. I left addresses out of the app rather than guess them, and I did not contact any founders.
+I have not found or independently verified a founder email for this sample. No founder was contacted. The app does not collect founder email addresses; its test-email recipient must be entered and confirmed by the user.
 
 ## Matching and personalisation
 
-The match score is a simple points total, not a prediction. The app compares the skills and interests in your profile with tags I assigned to each company: 18 points for a skill match, 14 for an interest match, and 10 for a role/tag match. The profile panel shows the overlap so you can judge it yourself. This approach is easy to understand, but it can miss related terms and does not know whether a company is hiring.
+The app uses a deterministic, explainable profile relevance score, not a probability of getting hired. When there is matching profile data, it uses these weights:
 
-The draft uses your name, role, background, skills, and interests, plus a short company description. It’s a template, not an AI-written email. You can edit it before doing anything with it. The app does not add a founder’s personal history or claim that you have experience you did not enter.
+- Skills against the company's published technology domains: 40 points.
+- Interests and preferred sectors: 25 points.
+- Desired role against relevant company domains: 20 points.
+- Experience text against known company-domain terms: 10 points.
+- Preferred location against the company's listed city: 5 points.
 
-The founder panels are basic: they show a founder’s name and role, a company summary, and a source link. They do not yet give a detailed account of each founder’s earlier jobs or education.
+If a profile category is blank or cannot be mapped to known terms, that category is left out of the available points. The remaining earned points are normalized to a 0–100 score, so a score is only comparable when the same kinds of profile information are filled in. The interface shows the factor breakdown and matching terms; sorting uses score, company name, then founder name for stable ties. JavaScript/JS, TypeScript/TS, AI, ML, NLP, climate technology, agritech, and Earth observation use a small controlled synonym map. A real match depends on the available tags and may miss related wording.
+
+Drafts use the current profile, selected founder's first name and role, and the linked company description and sector. The user can choose a professional, friendly, or concise tone, then edit the subject and body. Relevant skills are included only when they overlap the company's listed domains. The copy is produced with code templates, not an LLM; it does not assert that a company is hiring or invent a connection between the candidate and founder. Existing drafts keep a profile snapshot, show a stale-profile warning when the profile changes, and require confirmation before regeneration overwrites edited text.
 
 ## Tools and AI used
 
-I used React, TypeScript, and Vite to build the app, and GitHub Copilot helped with the coding. Those tools are free/open-source for this use. The running app makes no paid API calls and does not use a language model to rank people or write emails. I used straightforward matching and draft templates instead, so there’s no model cost and no claim that the text was generated by AI.
+The application uses React, TypeScript, Vite, CSS, browser `localStorage`, and the browser Clipboard API with a manual-copy fallback. GitHub Copilot helped with development. No paid API, API key, external model, CV parser, or email-sending service is used. Matching and email copy are rule-based; I do not describe them as AI-generated.
 
-If I added AI later, I’d first try a model running locally through Ollama and check its license and hardware needs. I’d only let it use facts shown in the app, and I’d keep the draft editable and reviewable. That is a future idea, not something included here.
+I chose not to add CV upload: manual profile entry is supported by the assignment, and reliable private in-browser PDF extraction would add complexity without improving this small prototype.
 
 ## Tech stack and architecture
 
-The project is intentionally small:
+- `src/data.ts` stores five startup records and eight founder records, with separate company and founder source links.
+- `src/domain.ts` defines the profile, founder, match, and outreach types; normalizes profile tags; scores matches; generates drafts; validates stored values; and migrates the earlier local data format.
+- `src/App.tsx` provides the profile, discovery, founder detail, email editor, Gmail/default-app/copy actions, and outreach tracking.
+- `src/styles.css` preserves the FounderLoop visual style and adds layouts for the expanded profile and outreach flow.
+- React and TypeScript run through Vite. `npm run build` performs the TypeScript check before building the static app.
+- Profile and outreach records are stored in this browser only. There is no backend, account system, mail server, inbox access, or cross-device sync.
 
-- `src/data.ts` holds the five source-linked companies.
-- `src/App.tsx` handles the profile, matching, drafts, and outreach notes.
-- `src/styles.css` contains the layout and responsive styles.
-- React and TypeScript build the interface; Vite runs it locally and creates the production build.
-- The browser’s `localStorage` keeps your profile and drafts on this device. There’s no server, account, or sync.
-- The self-test button opens your own mail app with a message addressed to the email you entered. The app does not send it.
-
-I left out a backend to keep this easy to run without keys or setup. If people actually used it, I’d add accounts and secure storage before collecting more personal information. I’d also put any real sending behind an explicit confirmation, opt-out checks, and sensible sending limits.
+For more users, I would first add a small authenticated backend with tenant isolation, access controls, retention and deletion policies, and an audit log. Real email sending would be a separate feature requiring a verified provider, approval at send time, suppression lists, rate limits, bounce handling, and legal review.
 
 ## Costs
 
-Running the app locally costs nothing beyond your computer and internet. The app itself uses no paid services or AI API. A static host may have a free tier, but I have not deployed this project.
+Running locally requires Node.js and the user's device and internet connection. The app makes no paid API or model calls and has no recurring app-service charge. The project is configured for a static Vercel build (`npm run build`, output folder `dist`); hosting costs depend on the provider's current plan and limits.
 
-The rough email research and verification estimate is about **US$61 per 1,000 founders**, based on one Hunter search and one verification credit each. It does not include tax, currency conversion, failed searches, manual cleanup, or sending email. A locally run AI model would avoid a per-request API bill, but it still needs suitable hardware and electricity.
+The illustrative email-finder and verification estimate is US$61 per 1,000 records under the one-search-plus-one-verification assumption above. It excludes taxes, currency conversion, failed lookups, manual research, re-verification, email delivery, support, and compliance. It is an estimate based on vendor-published credit prices, not an expense incurred for this demo.
 
 ## Limitations and trade-offs
 
-- The list has only five manually selected companies. It is not complete and does not tell you who is hiring.
-- The founder profiles are short; they do not include a full work or education history.
-- I have not found or verified founder emails on a real sample. The addresses are not in the app.
-- The app cannot email founders or read replies. You can change the outreach status yourself, but the app does not know whether a message was sent or answered.
-- Matching is based on tags, and the draft is a template. Neither is an AI model.
-- The app stores information in this browser only. Don’t enter sensitive personal information.
-- I created a Mapped account and reviewed the landing and account-settings screens, but did not complete an end-to-end walkthrough of its people, pipeline, messages, or meetings flows.
-- I have not put the app online or published this methodology as a Google Doc. Those are still manual submission steps.
+- The hand-curated sample has five companies, not broad coverage of Indian startups, and it does not prove that any company is hiring.
+- Founder biography detail varies. When the linked source does not establish education or previous work, the app says so rather than filling gaps.
+- Matching depends on manually chosen company domains and controlled synonyms. It is not semantic search and is not trained on outcomes.
+- The default draft is a template and must be checked for truth and tone before use.
+- I have not collected or verified a founder email on a real sample, and have not sent a test email or independently confirmed receipt.
+- Gmail Compose requires a signed-in Gmail session. The default email-app option needs a configured handler. The app can only report that a compose page was opened, not whether the user sent or received a message.
+- Contact and reply statuses, follow-up dates, and test delivery are user-entered; the app does not send reminders or monitor inboxes.
+- Data stays in one browser's `localStorage`, which is not encrypted application storage or a backup. Do not enter sensitive information.
+- CSV export intentionally omits the message body and profile, but still includes user-entered subject and notes; store the downloaded file carefully.
 
 ## Beyond the product (brownie points)
 
-If I kept building this, I’d start by improving the information and checking that it stays accurate. Each company and founder record should have a source and a last-checked date, and users should be able to flag mistakes.
+I would first improve the quality and freshness of the founder records, with a source and last-checked date on every fact, a way to report corrections, and a clear boundary between verified facts and missing information. I would grow the database only when new records meet the same source standard.
 
-I’d let people say what they care about—role, location, company stage, skills, or mission—and show exactly why each person appears in their results. I’d measure whether the recommendations lead to useful conversations, not how many emails the tool can send.
+I would let candidates tune role, location, sector, and work preferences, and show why each result ranked. I would measure whether users find relevant people and have useful conversations—not how many emails they send.
 
-Before using any AI to write drafts, I’d make it point to the source for each company fact and flag anything uncertain. The user should be able to edit every line.
+Before any AI-assisted writing, I would require evidence for each company-specific claim and highlight uncertain facts. The user would still edit and approve every message.
 
-If real outreach were added, I’d first build safeguards: confirm every message, honor opt-outs, limit sending, and pause if messages bounce. I would not treat a public email address as permission to send repeated messages.
-
-Only after a small group of people found the tool useful would I add a backend, secure accounts, background jobs to refresh the company data, or team features. I’d test each addition with real users and keep the product small if the extra complexity wasn’t helping.
+If real outreach were added, I would separate test messages from founder contact, require explicit approval for each send, enforce opt-outs and sending limits, and pause on bounce or complaint signals. I would pilot with a small group first, and add backend, team, and data-refresh infrastructure only when actual usage justified the cost.
